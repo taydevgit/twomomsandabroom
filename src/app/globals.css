@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* Palette pulled from the flier: teal aprons, aqua accents, pink brush stroke,
+   charcoal banner, cream background. Change colors here and the whole site follows. */
+@theme {
+  --color-teal: #1f8a84;
+  --color-teal-dark: #156661;
+  --color-aqua: #6fd3cb;
+  --color-aqua-light: #d4f3f0;
+  --color-pink: #f2788c;
+  --color-pink-light: #f9c9d1;
+  --color-charcoal: #1f2326;
+  --color-cream: #fbf4ea;
+
+  --font-sans: var(--font-nunito);
+  --font-script: var(--font-kaushan);
+  --font-hand: var(--font-caveat);
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-charcoal);
+}
+
+/* ---------- Before/after "movie magic" ---------- */
+
+/* AFTER: a touch brighter + twinkling stars + an occasional light sweep */
+.after-glow {
+  filter: brightness(1.05) saturate(1.08) contrast(1.03);
+}
+.sparkle {
+  position: absolute;
+  translate: -50% -50%;
+  color: white;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 1)) drop-shadow(0 0 6px rgba(111, 211, 203, 1))
+    drop-shadow(0 0 14px rgba(31, 138, 132, 0.7));
+  animation: twinkle var(--dur, 2.6s) ease-in-out var(--delay, 0s) infinite;
+  scale: 0;
+  pointer-events: none;
+}
+@keyframes twinkle {
+  0%, 40%, 100% { scale: 0; rotate: 0deg; opacity: 0; }
+  55% { scale: 1.1; rotate: 30deg; opacity: 1; }
+  70% { scale: 0.7; rotate: 60deg; opacity: 0.9; }
+  85% { scale: 1; rotate: 90deg; opacity: 1; }
+}
+.sheen {
+  background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.55) 50%, transparent 58%);
+  background-size: 300% 100%;
+  mix-blend-mode: overlay;
+  animation: sheen 7s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes sheen {
+  0%, 55% { background-position: 120% 0; }
+  85%, 100% { background-position: -20% 0; }
+}
+
+/* BEFORE: dingy tint, film-grain grime, dark edges */
+.before-grime {
+  filter: sepia(0.3) saturate(0.75) brightness(0.92) contrast(0.95);
+}
+.grime-overlay {
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 50%, rgba(70, 50, 20, 0.4) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.15 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle { animation: none; scale: 0.8; opacity: 0.8; }
+  .sheen { animation: none; display: none; }
+}
